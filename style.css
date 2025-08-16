@@ -1,0 +1,208 @@
+:root {
+    --primary-bg: #1a1a2e;
+    --secondary-bg: #16213e;
+    --primary-text: #e94560;
+    --secondary-text: #0f3460;
+    --border-color: #e94560;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+#game-container {
+    display: flex;
+    gap: 30px;
+    border: 5px solid var(--border-color);
+    padding: 20px;
+    border-radius: 15px;
+    background-color: var(--secondary-bg);
+    box-shadow: 0 0 20px var(--border-color);
+}
+
+#main-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+canvas#tetris {
+    border: 3px solid var(--border-color);
+    border-radius: 5px;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+}
+
+#pause-modal, #game-over-modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    border: 2px solid var(--primary-text);
+    box-shadow: 0 0 20px #e94560;
+}
+
+#pause-modal.hidden, #game-over-modal.hidden {
+    display: none;
+}
+
+#side-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    flex: 0 0 180px;
+    position: relative; /* Added for absolute positioning of mobile-controls */
+}
+
+#side-panel h1, #side-panel h2 {
+    margin: 0;
+}
+
+#side-panel div {
+    text-align: center;
+}
+
+#score {
+    font-size: 2em;
+    color: #f8b400;
+}
+
+canvas#next-piece {
+    background-color: #000;
+    border: 3px solid var(--border-color);
+    border-radius: 5px;
+    display: block;
+    margin: 0 auto;
+}
+
+#game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#game-controls label {
+    margin-bottom: -5px;
+}
+
+select {
+    font-family: 'Press Start 2P', cursive;
+    background: var(--primary-bg);
+    color: var(--primary-text);
+    border: 2px solid var(--border-color);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+input[type="checkbox"] {
+    /* Hide default checkbox */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    /* Custom styling */
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-text);
+    border-radius: 3px;
+    background-color: var(--secondary-bg);
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--primary-text);
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    padding: 10px 15px;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--primary-text);
+    color: var(--secondary-bg);
+    box-shadow: 0 5px var(--secondary-text);
+    transition: all 0.1s ease-in-out;
+}
+
+button:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+#mobile-controls {
+    margin-top: 20px;
+    display: flex; /* Always display for mobile */
+    flex-direction: column;
+    align-items: center;
+    border: 3px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--border-color);
+    background-color: #0f3460; /* Slightly darker inset panel */
+    padding: 10px;
+}
+
+.dpad-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px; /* Space between rows */
+    gap: 10px; /* Gap between buttons */
+}
+
+#mobile-controls button {
+    min-width: 60px;
+    min-height: 60px;
+    padding: 14px 18px;
+    font-size: 1em;
+    margin: 0; /* Remove individual button margin */
+}
+
+@media (max-width: 768px) {
+    body {
+        height: auto;
+        padding: 10px;
+    }
+    #game-container {
+        flex-direction: column;
+    }
+    #side-panel {
+        flex-direction: row;
+        width: auto;
+        justify-content: space-around;
+        align-items: center;
+        padding-bottom: 80px; /* Space for sticky D-pad */
+    }
+    /* Ensure mobile controls are always visible and styled for mobile */
+    #mobile-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 10px 0; /* Adjust padding for full width */
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 0;
+    }
+    .dpad-row {
+        margin-bottom: 0; /* Remove margin between rows on mobile */
+    }
+}

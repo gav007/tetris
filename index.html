@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Tetris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="main-area">
+            <canvas id="tetris"></canvas>
+            <div id="pause-modal" class="hidden"><h2>Paused</h2></div>
+            <div id="game-over-modal" class="hidden">
+                <h2>Game Over</h2>
+                <p>Your Score: <span id="final-score">0</span></p>
+                <button id="restart-btn" aria-label="Play Again">Play Again</button>
+            </div>
+        </div>
+        <div id="side-panel">
+            <h1>Tetris</h1>
+            <div>
+                <h2>Score</h2>
+                <p id="score">0</p>
+            </div>
+            <div>
+                <h2>Next</h2>
+                <canvas id="next-piece" width="80" height="80"></canvas>
+            </div>
+            <div id="game-controls">
+                <button id="pause-btn" aria-label="Pause Game">Pause</button>
+                <button id="music-btn" aria-label="Toggle Music">Music: On</button>
+                <label for="level-select">Level:</label>
+                <select id="level-select">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <label for="ghost-toggle">Ghost Piece:</label>
+                <input type="checkbox" id="ghost-toggle" checked aria-label="Toggle Ghost Piece">
+            </div>
+            <button id="start-btn" aria-label="Start Game">Start Game</button>
+            <div id="mobile-controls">
+                <div class="dpad-row">
+                    <button id="left-btn" aria-label="Move Left">Left</button>
+                    <button id="rotate-btn" aria-label="Rotate Piece">Rotate</button>
+                    <button id="right-btn" aria-label="Move Right">Right</button>
+                </div>
+                <div class="dpad-row">
+                    <button id="down-btn" aria-label="Move Down">Down</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="sounds.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

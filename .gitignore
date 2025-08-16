@@ -1,0 +1,7 @@
+﻿# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+# build output (if you add any later)
+dist/
