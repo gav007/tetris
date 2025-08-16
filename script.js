@@ -14,6 +14,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const gameOverModal = document.getElementById('game-over-modal');
   const pauseModal = document.getElementById('pause-modal');
   const finalScoreElement = document.getElementById('final-score');
+
+  // Prevent double-tap/pinch zoom inside the controls (iOS + Android)
+const touchZone = document.getElementById('mobile-controls');
+['touchstart','touchend','touchmove'].forEach(ev => {
+touchZone.addEventListener(ev, e => e.preventDefault(), { passive: false });
+});
+// iOS-only pinch gestures
+['gesturestart','gesturechange','gestureend'].forEach(ev => {
+document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+});
+
     
     // --- Tetromino definitions (4 rotations each) ---
 const Z = [
